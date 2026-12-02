@@ -1,0 +1,4 @@
+# Only the fine-tuning project is tracked; models/, eval/, results/, envs/, data/ stay local.
+/*
+!/.gitignore
+!/loop_finetuning/

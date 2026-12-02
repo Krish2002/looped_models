@@ -1,0 +1,150 @@
+{
+  "dataset": "open-thoughts/OpenThoughts-114k",
+  "config": "metadata",
+  "split": "train",
+  "revision": "bd093c3994fd54d2390985b66988ddf282a55eb6",
+  "seed": 42,
+  "val_frac": 0.02,
+  "files": {
+    "train-00000-of-00012.parquet": "dfd373528b936ce3a2d48014f84f22ed00029b8c0793d332f0b50416d9a2bbe3",
+    "train-00001-of-00012.parquet": "eb84a5bebbbbeeae17c344df3f6c2d2c3ac1453e8ff14686a3f6dee0713c0812",
+    "train-00002-of-00012.parquet": "f5eec88534d5fb3c9911506805dc0b8a1925795d00d632a65d6057f5aa7f24e8",
+    "train-00003-of-00012.parquet": "cd769de8f5cc4f0a3755072b043c5573f6039dc327fccd9382e14ecff0fe0a0d",
+    "train-00004-of-00012.parquet": "dea8d538be951f3907a25e6afd581c639d6b557261bd67680c15b2941798ab5f",
+    "train-00005-of-00012.parquet": "e2a3f5d3b148cfe76a42de8f512840588ca24b5feffe14a793972609a6ead7a7",
+    "train-00006-of-00012.parquet": "8f460480e7bb8b0221392c01936653c120d1c4eae6b47330e77b3856b1052c17",
+    "train-00007-of-00012.parquet": "124fbce9154f64bac8693ccc271d2aa81aabd86ab9162e6d223d2d5935132543",
+    "train-00008-of-00012.parquet": "40848e354099ebc3613759abfff9aa28cf37e4242677c28e8ae757c658e42390",
+    "train-00009-of-00012.parquet": "453cf7addc59f93f0bf9d7ad7f7a55436571695d12bd71cb98ab82230bdf3d8f",
+    "train-00010-of-00012.parquet": "d97d53c138e3c04bb00ca39712bb52e86d699038617922b5d2e171ff98154bf5",
+    "train-00011-of-00012.parquet": "c70148144091b97b90e933a174412919b983dc84626eba1399d77b37866b8d10"
+  },
+  "n_rows_total": 113957,
+  "domain_counts_all": {
+    "math": 89120,
+    "code": 19904,
+    "biology": 1246,
+    "physics": 1246,
+    "chemistry": 1222,
+    "puzzle": 1219
+  },
+  "n_math": 89120,
+  "math_source_counts": {
+    "numina_math": 89120
+  },
+  "malformed_removed": {
+    "empty_deepseek_solution": 3
+  },
+  "duplicates_removed": 200,
+  "benchmark_editions": {
+    "math500": "HuggingFaceH4/MATH-500@6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be test (500)",
+    "gsm8k": "openai/gsm8k@740312add88f781978c0658806c59bc2815b9866 main/test (1319)",
+    "aime24": "AIME 2024 I+II, project data/aime24/aime24.parquet (30)",
+    "aime25": "MathArena/aime_2025@c94da77eb22bbd6439e62a323bec18493a421302 (30) + project data/aime25 copy",
+    "aime26": "MathArena/aime_2026@d61f486805306e6e6b5913504c07763a99e1b112 (30)",
+    "counts": {
+      "math500": 500,
+      "gsm8k": 1319,
+      "aime24": 30,
+      "aime25": 30,
+      "aime25_local": 30,
+      "aime26": 30
+    }
+  },
+  "contamination_removed": {
+    "total_rows": 74,
+    "rows_by_benchmark": {
+      "math500": 73,
+      "aime26": 1
+    },
+    "exact": 1
+  },
+  "n_eligible": 88843,
+  "split_counts": {
+    "train": 87066,
+    "val": 1777
+  },
+  "format": {
+    "system_prompt": "local Qwen2.5 template default (no explicit system message)",
+    "assistant": "<think>\\n{deepseek_reasoning}\\n</think>\\n\\n{deepseek_solution}<|im_end|>",
+    "supervised": "assistant content tokens + <|im_end|>",
+    "masked": "system, user, '<|im_start|>assistant\\n' header (labels -100)",
+    "trailing_newline_after_im_end": "dropped (nothing to predict after the terminator)"
+  },
+  "tokenization_failures": {},
+  "token_length_percentiles_after_chat_format": {
+    "50": 5351.0,
+    "75": 9237.5,
+    "90": 14072.600000000006,
+    "95": 16899.0,
+    "98": 19809.48000000001,
+    "99": 21787.740000000005,
+    "99.5": 23582.05999999991,
+    "100": 91225.0
+  },
+  "supervised_token_percentiles": {
+    "50": 5233.0,
+    "75": 9121.0,
+    "90": 13930.0,
+    "95": 16756.0,
+    "98": 19659.48000000001,
+    "99": 21640.0,
+    "99.5": 23421.529999999955,
+    "100": 91158.0
+  },
+  "context_budget_retention": {
+    "4096": {
+      "examples_kept_frac": 0.3726911518071204,
+      "examples_kept": 33111,
+      "examples_excluded": 55732,
+      "tokens_kept": 86205234,
+      "supervised_tokens_kept": 82792092
+    },
+    "8192": {
+      "examples_kept_frac": 0.6984680841484416,
+      "examples_kept": 62054,
+      "examples_excluded": 26789,
+      "tokens_kept": 256728864,
+      "supervised_tokens_kept": 249891137
+    },
+    "12288": {
+      "examples_kept_frac": 0.8568485980887633,
+      "examples_kept": 76125,
+      "examples_excluded": 12718,
+      "tokens_kept": 397533911,
+      "supervised_tokens_kept": 388944382
+    },
+    "16384": {
+      "examples_kept_frac": 0.9424265276949225,
+      "examples_kept": 83728,
+      "examples_excluded": 5115,
+      "tokens_kept": 505028901,
+      "supervised_tokens_kept": 495413503
+    },
+    "24576": {
+      "examples_kept_frac": 0.9964994428373648,
+      "examples_kept": 88532,
+      "examples_excluded": 311,
+      "tokens_kept": 596352657,
+      "supervised_tokens_kept": 586033146
+    },
+    "32768": {
+      "examples_kept_frac": 0.999797395405378,
+      "examples_kept": 88825,
+      "examples_excluded": 18,
+      "tokens_kept": 604202433,
+      "supervised_tokens_kept": 593813914
+    }
+  },
+  "train_saved": {
+    "examples": 87066,
+    "tokens": 593052409,
+    "supervised_tokens": 582861858
+  },
+  "val_saved": {
+    "examples": 1777,
+    "tokens": 11924953,
+    "supervised_tokens": 11719837
+  },
+  "elapsed_s": 139.5
+}

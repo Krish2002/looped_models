@@ -1,0 +1,11 @@
+# large / cluster-specific: never in git
+runs/
+checkpoints/
+logs/
+env/
+.hf_home/
+data/raw/
+data/processed/*/train_tokens.npy
+__pycache__/
+*.pyc
+data/rebuild_check/
