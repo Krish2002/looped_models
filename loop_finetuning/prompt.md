@@ -175,10 +175,30 @@ rm -rf data/rebuild_check
 `prepare_data.py` lines ~75–85. If the paths don't line up, pass the right root or fix the default; don't move files around.
 The defaults for `--project_root` and `--tokenizer` still point at Kairos `/gpfs/...` paths, so replace them too (section 3.3).
 
-**If any hash differs, stop and tell the user. Do not train.** The usual causes are a different `tokenizers` version (Kairos: 0.23.3),
-a different Qwen revision (tokenizer check above fails) or different raw shards. The fallback is for the user to copy the
-Kairos `train_tokens.npy` (2.37 GB) over directly with scp/rsync into `data/processed/openthoughts_math_v1/`,
-then check it with `sha256sum -c DATA_SHA256.txt`.
+**If any hash differs, find out why and try to fix it first:**
+1. Tokenizer check failed → wrong Qwen revision. Pin the revision whose tokenizer files match `TOKENIZER_SHA256.txt`
+   (look through the repo's commit history on the Hub).
+2. Raw-shard check failed → wrong OpenThoughts revision or incomplete download. Re-download at the pinned revision.
+3. Both checks pass but the outputs differ → most likely a different `tokenizers` version (Kairos: 0.23.3; pin it exactly)
+   or `pandas`/`numpy` behaviour. Pin to the Kairos versions and rebuild.
+
+**If it still differs after that, use the Dalia rebuild as the dataset.** This is acceptable as long as **all** Dalia runs
+(main and control) use it. It only breaks exact comparability with runs trained on Kairos. Rules:
+- **Never mix files.** `train_tokens.npy` is only valid together with the `train_index.npy`, `train_ids.json` etc. built in the
+  same run (the index stores offsets into the tokens). Replace the **entire** `data/processed/openthoughts_math_v1/` with the
+  rebuilt directory (all files, including `val_*`, `benchmarks/`, audits, `dataset_stats.json`). Keep the same path, so no
+  config or script change is needed.
+- Before adopting it, compare the rebuilt `dataset_stats.json` with the Kairos one (git history) and report the differences: row
+  counts per stage, removed duplicates/contamination, train/val split counts, token-length percentiles, context retention at
+  24,576. The example counts should be identical (filtering doesn't depend on the tokenizer, except for length exclusion);
+  token totals may differ slightly. A large difference (e.g. a different number of examples or a different val set) means
+  something is wrong, so stop and tell the user.
+- Write `DATA_SHA256_dalia.txt` for the new files. Record in REPORT.md that the Dalia dataset differs from Kairos, why, and the
+  stats diff, and commit the changed small files on the `dalia` branch.
+- Tell the user, in one line, that the dataset was rebuilt and is not byte-identical to Kairos.
+
+(Alternative, only if the user prefers exact Kairos data: they copy the Kairos `train_tokens.npy` over manually and you check it
+with `sha256sum -c DATA_SHA256.txt`.)
 - `checkpoints/looped_qwen2.5-3b_init` is **not** in the bundle. Rebuild it with `python scripts/convert.py` (it downloads Qwen
   via step 3.1 and checks every pretrained tensor is bit-exact). The new loop params are drawn on CPU with seed 1234, so the
   result should match Kairos. Record its sha256 in REPORT.md.
